@@ -12,7 +12,7 @@ def test_stability_needs_full_window():
     assert not d.add(0, 25.0)
     assert not d.add(30, 25.1)
     assert d.add(60, 24.9)
-    assert not d.add(70, 26.0)          # outside tolerance resets stability
+    assert not d.add(70, 26.0)  # outside tolerance resets stability
 
 
 def test_adaptive_interval_bands():
@@ -41,7 +41,7 @@ def test_capability_known_values():
 def test_demo_accuracy_finds_bad_sensor(tmp_path):
     res = demo_accuracy(out_dir=str(tmp_path), log=lambda m: None)
     assert res["per_sensor"]["sensor_A"]["result"] == "PASS"
-    assert res["per_sensor"]["sensor_C"]["result"] == "FAIL"   # gain error by design
+    assert res["per_sensor"]["sensor_C"]["result"] == "FAIL"  # gain error by design
     assert res["soak"].all_stable
     assert any(f.endswith(".png") for f in res["files"])
 

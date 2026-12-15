@@ -1,10 +1,4 @@
-"""
-cli.py
-    labtestkits demo all                    run every kit on simulators
-    labtestkits demo accuracy|regulation|capability|ntc
-    labtestkits capability data.csv --column R --lsl 20 --usl 45
-    labtestkits gui                         open the graphical launcher
-"""
+"""labtestkits command line: demo, capability and gui."""
 from __future__ import annotations
 
 import argparse

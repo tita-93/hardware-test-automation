@@ -1,12 +1,4 @@
-"""
-stability.py
-Decides when a reading has settled. Better than a fixed dwell time: the
-test moves on as soon as the value is really stable, and never too early.
-
-Stable means, over the last `window_s` seconds:
-  * every sample is within `tolerance` of the target, and
-  * the spread (max minus min) is at most `max_spread`.
-"""
+"""Decides when a reading has settled, using a rolling window instead of a fixed dwell time."""
 from __future__ import annotations
 
 from collections import deque

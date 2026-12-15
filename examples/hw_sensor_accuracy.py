@@ -2,21 +2,18 @@
 from pylabbench import DAQ970A, BinderMB2
 from labtestkits import AccuracyConfig, SoakConfig, run_sensor_accuracy
 
-# ---------------------------------------------------------------------------
 # CONNECTIONS: for each instrument keep ONE line active, comment out the rest
-DAQ = "USB0::0x2A8D::0x5101::MY12345678::INSTR"             # USB
+DAQ = "USB0::0x2A8D::0x5101::MY12345678::INSTR"  # USB
 # DAQ = "TCPIP0::192.168.1.52::inst0::INSTR"                # Ethernet (VXI-11)
 # DAQ = "TCPIP0::192.168.1.52::5025::SOCKET"                # Ethernet (socket)
-chamber = BinderMB2.ethernet("192.168.1.60")                # Ethernet (RTU over TCP)
+chamber = BinderMB2.ethernet("192.168.1.60")  # Ethernet (RTU over TCP)
 # chamber = BinderMB2.modbus_tcp("192.168.1.60")            # Ethernet (Modbus TCP)
 # chamber = BinderMB2.usb("COM5")                           # USB / RS422 adapter
-# ---------------------------------------------------------------------------
-REFERENCE_CH = 101          # 5 kohm thermistor taped to the DUT
+REFERENCE_CH = 101  # 5 kohm thermistor taped to the DUT
 
 
 def read_dut_sensor() -> float:
-    """REPLACE THIS: return the temperature your DUT reports, in degC
-    (serial command, I2C read, debug port, another DAQ channel...)."""
+    """REPLACE THIS: return the temperature your DUT reports, in degC."""
     raise NotImplementedError
 
 

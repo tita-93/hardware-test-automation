@@ -1,13 +1,4 @@
-"""
-sensor_accuracy.py  (Kit 2: Temperature sensor accuracy)
-
-At each chamber setpoint (using Kit 1 to wait for stability) it reads every
-DUT sensor and the reference sensor N times, averages them and reports:
-    error = DUT - reference   and   PASS if |error| <= limit
-
-Works for any temperature sensor: NTC read by firmware, digital sensor IC,
-thermocouple, RTD... You only give a function per sensor that returns degC.
-"""
+"""sensor_accuracy.py (Kit 2: Temperature sensor accuracy)"""
 from __future__ import annotations
 
 import os
@@ -23,8 +14,8 @@ from .temp_soak import SoakConfig, run_soak
 
 @dataclass
 class AccuracyConfig:
-    limit_c: float = 1.0            # pass/fail limit on |DUT - reference|
-    samples: int = 10               # readings averaged per setpoint
+    limit_c: float = 1.0  # pass/fail limit on |DUT, reference|
+    samples: int = 10  # readings averaged per setpoint
     sample_interval_s: float = 1.0
 
 

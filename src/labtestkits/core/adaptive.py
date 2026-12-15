@@ -1,14 +1,4 @@
-"""
-adaptive.py
-Sample faster when a value is close to a limit, slower when it is far away.
-Saves log size on long runs and still catches the exact trip point.
-
-Default bands (distance to nearest limit -> interval):
-    <= 5   -> 0.1 s   (10 Hz)
-    <= 10  -> 0.2 s   (5 Hz)
-    <= 20  -> 0.5 s   (2 Hz)
-    else   -> 1.0 s   (1 Hz)
-"""
+"""Sample faster when a value is close to a limit, slower when it is far away."""
 from __future__ import annotations
 
 from typing import Optional, Sequence, Tuple

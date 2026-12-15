@@ -1,19 +1,4 @@
-"""
-gui.py
-Graphical launcher for lab-testkits.
-
-    labtestkits gui        (or: python -m labtestkits gui)
-
-* Pick a test, adjust the main settings, press Run.
-* Simulation mode runs the test against built-in models, so you can see the
-  flow and the outputs with no hardware.
-* Capability also works on REAL data: load any CSV and choose a column.
-* Results appear as a PASS/FAIL banner, a results table, the plots and the
-  log. All files are saved to the output folder (CSV, Excel, PNG).
-
-Real hardware tests are run from Python scripts (see examples/), because
-every bench is wired differently.
-"""
+"""Graphical launcher for lab-testkits."""
 from __future__ import annotations
 
 import os
@@ -67,7 +52,7 @@ class App(tk.Tk):
         self._select_kit()
         self.after(100, self._drain)
 
-    # ---------------------------------------------------------------- UI
+    # UI
     def _style(self) -> None:
         s = ttk.Style(self)
         try:
@@ -200,7 +185,7 @@ class App(tk.Tk):
         except Exception as exc:
             messagebox.showerror("Open file", str(exc))
 
-    # ---------------------------------------------------------------- run
+    # run
     def _v(self, label: str) -> str:
         return self.entries[label].get().strip()
 

@@ -1,20 +1,4 @@
-"""
-temp_soak.py  (Kit 1: Temperature step and soak runner)
-
-Steps a climate chamber through setpoints. At each one it waits until a
-REFERENCE sensor (on or near the DUT) is really stable, then calls your
-measurement function. Stability uses a rolling window instead of a fixed
-dwell, so the test never measures too early and never waits too long.
-
-You provide:
-    chamber    : object with set_temperature(c) and read_temperature()
-                 (pylabbench.BinderMB2 or labtestkits SimChamber)
-    reference  : function returning the reference temperature in degC,
-                 e.g. lambda: daq.measure_thermistor(101)[0].
-                 If None, the chamber's own sensor is used.
-    on_stable  : function(setpoint, reference_c) -> dict of measurements.
-                 Whatever it returns is added to the results row.
-"""
+"""temp_soak.py (Kit 1: Temperature step and soak runner)"""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -29,11 +13,11 @@ from ..core.stability import StabilityDetector
 @dataclass
 class SoakConfig:
     setpoints_c: Sequence[float] = (0, 25, 50)
-    tolerance_c: float = 0.5        # every sample in the window within +/- this of setpoint
-    max_spread_c: float = 0.3       # and max-min inside the window at most this
-    window_s: float = 300.0         # length of the stability window
-    poll_s: float = 10.0            # slowest poll rate (faster near the target)
-    timeout_s: float = 7200.0       # give up on a setpoint after this
+    tolerance_c: float = 0.5  # every sample in the window within +/- this of setpoint
+    max_spread_c: float = 0.3  # and max-min inside the window at most this
+    window_s: float = 300.0  # length of the stability window
+    poll_s: float = 10.0  # slowest poll rate (faster near the target)
+    timeout_s: float = 7200.0  # give up on a setpoint after this
     return_to_c: Optional[float] = 25.0  # park the chamber here at the end
 
 

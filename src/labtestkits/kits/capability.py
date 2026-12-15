@@ -1,21 +1,4 @@
-"""
-capability.py  (Kit 4: Process capability, Cp / Cpk / Pp / Ppk)
-
-Takes a list of measurements and spec limits and tells you if the process
-is capable. Use it on any production or verification data: contact
-resistance, output voltage, current consumption, timing...
-
-    Pp  = (USL - LSL) / (6 * s_overall)
-    Ppk = min(USL - mean, mean - LSL) / (3 * s_overall)
-    Cp, Cpk : same, but with the short term (within) sigma estimated from
-              the average moving range: sigma_within = MRbar / 1.128
-
-With only one limit, the one sided index is used (Ppk = Ppu or Ppl).
-Typical targets: >= 1.33 capable, >= 1.67 for critical characteristics.
-
-CLI:
-    labtestkits capability data.csv --column resistance_mohm --usl 50
-"""
+"""capability.py (Kit 4: Process capability, Cp / Cpk / Pp / Ppk)"""
 from __future__ import annotations
 
 import csv

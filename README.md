@@ -13,8 +13,6 @@ Temperature soak, sensor accuracy, line/load regulation, Cpk/Ppk and thermal pro
 
 ![GUI](docs/images/gui_accuracy.png)
 
----
-
 ## The test kits
 
 | # | Kit | What it answers | Typical DUTs | Outputs |
@@ -26,8 +24,6 @@ Temperature soak, sensor accuracy, line/load regulation, Cpk/Ppk and thermal pro
 | 5 | **NTC thermal protection** | "At what temperature does the charger stop and restart? Is the hysteresis right?" | Chargers, BMS, thermal shutdown | Cut-off, resume and hysteresis table, state plot |
 
 Every kit saves **CSV + Excel (PASS green / FAIL red) + PNG plots** to `results/`.
-
----
 
 ## Install
 
@@ -41,8 +37,6 @@ pip install "labtestkits[all] @ git+https://github.com/tita-93/hardware-test-aut
 
 The GUI uses tkinter, which ships with Python on Windows and macOS. On Linux: `sudo apt install python3-tk`.
 
----
-
 ## Try it in 10 seconds (no hardware)
 
 ```bash
@@ -51,8 +45,6 @@ labtestkits demo all     # or run every kit in the terminal
 ```
 
 The demos use simulated chambers, sensors, regulators and chargers. One demo sensor has a deliberate gain error, so you can see what a **FAIL** looks like.
-
----
 
 ## The GUI
 
@@ -66,8 +58,6 @@ The demos use simulated chambers, sensors, regulators and chargers. One demo sen
 * **Process capability** also accepts **your own CSV**: pick the file and the column, set LSL/USL, then Run.
 
 The GUI runs tests in simulation mode. Tests on real hardware run from short Python scripts (see `examples/`), because every bench is wired differently.
-
----
 
 ## Example outputs
 
@@ -140,8 +130,6 @@ A programmable resistor plays the NTC (10 kΩ, B = 3435 K). The script walks the
 | hot | 45.0 | 45.0 | 42.0 | 3.0 | 2.0 | PASS |
 | cold | 0.0 | 0.0 | 3.0 | 3.0 | 2.0 | PASS |
 
----
-
 ## Use it on your bench
 
 Each kit only needs simple functions, so it works with any instruments:
@@ -178,8 +166,6 @@ DAQ = "USB0::0x2A8D::0x5101::MY12345678::INSTR"             # USB
 
 Lines marked `REPLACE THIS` are where your DUT-specific code goes (how your device reports its temperature, which resistor you use).
 
----
-
 ## How the tests decide
 
 | Kit | Rule |
@@ -189,8 +175,6 @@ Lines marked `REPLACE THIS` are where your DUT-specific code goes (how your devi
 | Regulation | Line reg % = (Vmax − Vmin) / Vnom × 100 inside the spec Vin range. Load reg % = (V_light − V_full) / V_full × 100 at nominal Vin. Vout must stay within ±`vout_tolerance_pct`. |
 | Capability | Pp/Ppk use the overall standard deviation. Cp/Cpk use the within sigma (average moving range / 1.128). One-sided indices if only one limit is given. PASS if Ppk ≥ target and nothing is out of spec. |
 | NTC | Resistance from the Beta equation. Cut-off must be within ±`tolerance_c` of the expected value, and the DUT must resume on the way back. |
-
----
 
 ## Repository layout
 

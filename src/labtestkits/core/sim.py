@@ -1,10 +1,4 @@
-"""
-sim.py
-Simple physical models of lab instruments and DUTs. They let anyone run every
-kit with no hardware (`labtestkits demo all`) and power the unit tests.
-
-All models use the same Clock, so a SimClock makes long tests instant.
-"""
+"""Simple physical models of instruments and DUTs, so every kit runs without hardware."""
 from __future__ import annotations
 
 import math
@@ -15,8 +9,7 @@ from .ntc import ntc_temperature_c
 
 
 class SimChamber:
-    """First order thermal chamber: air moves toward the setpoint with time
-    constant tau_s. API matches pylabbench.BinderMB2."""
+    """First order thermal chamber: the air moves toward the setpoint with time constant tau_s."""
 
     def __init__(self, clock, start_c: float = 22.0, tau_s: float = 400.0,
                  noise_c: float = 0.03, seed: Optional[int] = 1) -> None:
@@ -48,8 +41,7 @@ class SimChamber:
 
 
 class SimThermalMass:
-    """Something inside the chamber (a DUT, a battery) that lags the air.
-    read() is its true temperature, which a reference sensor would measure."""
+    """Something inside the chamber (a DUT, a battery) that lags the air."""
 
     def __init__(self, chamber: SimChamber, tau_s: float = 250.0,
                  noise_c: float = 0.02, seed: Optional[int] = 2) -> None:
@@ -89,8 +81,7 @@ class SimTemperatureSensor:
 
 
 class SimRegulator:
-    """A linear regulator DUT with dropout, line and load regulation.
-    Wire a SimPSU to its input and a load current to its output."""
+    """A linear regulator DUT with dropout, line and load regulation."""
 
     def __init__(self, vout_nom: float = 3.3, dropout_v: float = 0.25,
                  line_reg_v_per_v: float = 0.002, r_out_ohm: float = 0.05,
@@ -126,8 +117,7 @@ class SimResistor:
 
 
 class SimNtcCharger:
-    """A charger that reads an NTC and stops charging outside a temperature
-    window, with hysteresis. Reads its NTC from a SimResistor."""
+    """A charger that reads an NTC and stops charging outside a temperature window, with hysteresis."""
 
     def __init__(self, resistor: SimResistor, r25: float = 10_000, beta: float = 3435,
                  cold_off_c: float = 0.0, hot_off_c: float = 45.0,

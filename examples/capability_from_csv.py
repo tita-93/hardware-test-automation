@@ -1,6 +1,4 @@
-"""Kit 4 on your own data. Same as:
-    labtestkits capability my_data.csv --column resistance_mohm --usl 50
-"""
+"""Kit 4 on your own data, same as: labtestkits capability my_data.csv --column resistance_mohm --usl 50"""
 from labtestkits.kits.capability import read_column, run_capability
 
 values = read_column("my_data.csv", "resistance_mohm")

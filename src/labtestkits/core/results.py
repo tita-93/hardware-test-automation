@@ -1,8 +1,4 @@
-"""
-results.py
-Collects rows of results and saves them as CSV (always) and Excel (if
-openpyxl is installed). Excel output colours PASS green and FAIL red.
-"""
+"""Collects result rows and saves them as CSV and, if openpyxl is installed, Excel."""
 from __future__ import annotations
 
 import csv

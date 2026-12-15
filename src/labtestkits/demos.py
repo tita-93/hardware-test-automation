@@ -1,11 +1,4 @@
-"""
-demos.py
-Runs every kit against the simulators, so you can see exactly what each test
-does and what it produces before connecting any hardware.
-
-    labtestkits demo all
-    labtestkits demo accuracy
-"""
+"""Runs every kit against the simulators, so you can see each test without hardware."""
 from __future__ import annotations
 
 import random

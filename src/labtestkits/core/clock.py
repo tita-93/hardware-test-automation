@@ -1,8 +1,4 @@
-"""
-clock.py
-Time source used by every kit. RealClock for the bench, SimClock for demos
-and tests, where a 2 hour soak finishes in milliseconds.
-"""
+"""Time source for every kit: RealClock on the bench, SimClock for instant demos and tests."""
 from __future__ import annotations
 
 import time

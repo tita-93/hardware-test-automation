@@ -1,22 +1,4 @@
-"""
-regulation_sweep.py  (Kit 3: Line and load regulation sweep)
-
-Classic power path test for regulators, chargers, DC/DC and LDOs:
-  * steps the INPUT voltage over a range, at several LOAD currents
-  * waits, then averages N output readings (steady state)
-  * reports line regulation, load regulation, dropout and min/max Vout
-
-Definitions (the common datasheet ones):
-  line regulation % = (Vout_max - Vout_min) / Vout_nominal * 100   over the
-                      in-spec input range, at each load
-  load regulation % = (Vout_noload - Vout_fullload) / Vout_fullload * 100
-                      at the nominal input voltage
-
-You provide three functions (so any PSU, load or meter works):
-    set_vin(volts)       e.g. lambda v: psu.set_voltage(1, v)
-    set_load(amps)       e.g. lambda i: smu.source_current(-i, voltage_limit=6)
-    read_vout() -> V     e.g. lambda: daq.measure_dc_voltage(101)[0]
-"""
+"""regulation_sweep.py (Kit 3: Line and load regulation sweep)"""
 from __future__ import annotations
 
 import os
@@ -39,10 +21,10 @@ class RegulationConfig:
     vin_points: Sequence[float] = tuple(frange(3.0, 6.0, 0.1))
     load_points_a: Sequence[float] = (0.0001, 0.05, 0.2)
     vin_nominal: float = 5.0
-    vin_spec_min: float = 4.5         # line regulation is judged inside this range
+    vin_spec_min: float = 4.5  # line regulation is judged inside this range
     vin_spec_max: float = 5.5
     vout_nominal: float = 3.3
-    vout_tolerance_pct: float = 3.0   # Vout must stay within +/- this, in spec range
+    vout_tolerance_pct: float = 3.0  # Vout must stay within +/- this, in spec range
     line_reg_limit_pct: float = 1.0
     load_reg_limit_pct: float = 2.0
     settle_s: float = 0.2

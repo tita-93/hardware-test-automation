@@ -1,8 +1,4 @@
-"""
-plots.py
-Plot helpers. Plotting is optional: if matplotlib is missing, functions
-return None and the test still runs and saves its data.
-"""
+"""Plot helpers; they return None if matplotlib is missing, and the test still runs."""
 from __future__ import annotations
 
 import os

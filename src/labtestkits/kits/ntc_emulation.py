@@ -1,21 +1,4 @@
-"""
-ntc_emulation.py  (Kit 5: Thermal protection test by NTC emulation)
-
-Tests a charger's (or any device's) temperature protection WITHOUT a
-chamber. A programmable resistor replaces the NTC, and the script "tells"
-the DUT any temperature by setting the matching resistance.
-
-For each limit (hot and cold) it finds:
-  * cut-off temperature : where the DUT stops (current drops below threshold)
-  * resume temperature  : where it starts again on the way back
-  * hysteresis          : the difference
-and compares them with your expected values.
-
-You provide:
-    set_resistance(ohm)      any programmable resistor / decade box
-    is_active() -> bool      e.g. lambda: smu.measure_current() < -0.01
-                             (charging current flowing into the battery)
-"""
+"""ntc_emulation.py (Kit 5: Thermal protection test by NTC emulation)"""
 from __future__ import annotations
 
 import os
@@ -32,13 +15,13 @@ from ..core.results import ResultTable, stamp, verdict
 class NtcEmulationConfig:
     r25_ohm: float = 10_000
     beta_k: float = 3435
-    start_c: float = 25.0          # a temperature where the DUT is surely active
+    start_c: float = 25.0  # a temperature where the DUT is surely active
     hot_expected_c: float = 45.0
     cold_expected_c: float = 0.0
-    tolerance_c: float = 2.0       # allowed error on cut-off temperatures
+    tolerance_c: float = 2.0  # allowed error on cut-off temperatures
     search_margin_c: float = 10.0  # sweep this far past the expected limit
     step_c: float = 0.5
-    settle_s: float = 2.0          # DUT reaction time after each step
+    settle_s: float = 2.0  # DUT reaction time after each step
 
 
 def _sweep(set_r, is_active, cfg, temps, want_active: bool, clock, trace, phase):
