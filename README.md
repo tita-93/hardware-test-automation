@@ -195,6 +195,14 @@ hardware-test-automation/
 
 These tests drive real power supplies and chambers. Set current limits, OVP and chamber alarms before running unattended. The kits return the chamber to 25 °C and set the load to zero on exit, even after an error, but that does not replace hardware protection.
 
+## Security
+
+* Runs fully on your computer: no accounts, no telemetry, nothing uploaded.
+* Exported CSV and Excel files are protected against formula injection.
+* Dependabot and CodeQL check the code and its libraries automatically.
+
+Found a security problem? See [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT. Not affiliated with Keysight, Keithley/Tektronix or BINDER.

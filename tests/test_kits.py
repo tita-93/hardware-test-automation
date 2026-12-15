@@ -62,3 +62,12 @@ def test_demo_ntc_finds_thresholds(tmp_path):
     assert rows["hot"]["hysteresis_c"] == pytest.approx(3.0, abs=0.6)
     assert rows["cold"]["cutoff_c"] == pytest.approx(0.0, abs=0.6)
     assert res["passed"]
+
+
+def test_results_block_formula_injection(tmp_path):
+    from labtestkits import ResultTable
+    t = ResultTable("x")
+    t.add(name="=cmd|' /C calc'!A0", value=-1.5)
+    t.to_csv(str(tmp_path / "x.csv"))
+    text = (tmp_path / "x.csv").read_text()
+    assert "'=cmd" in text and "-1.5" in text

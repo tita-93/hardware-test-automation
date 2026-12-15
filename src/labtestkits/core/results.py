@@ -5,6 +5,7 @@ import csv
 import os
 from datetime import datetime
 from typing import Any, Dict, List, Optional
+from .safe import safe_dict, safe_row
 
 
 def stamp() -> str:
@@ -40,7 +41,7 @@ class ResultTable:
         with open(path, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=self.columns)
             w.writeheader()
-            w.writerows(self.rows)
+            w.writerows(safe_dict(r) for r in self.rows)
         return path
 
     def to_excel(self, path: str) -> Optional[str]:
@@ -60,7 +61,7 @@ class ResultTable:
         green = PatternFill("solid", fgColor="C6EFCE")
         red = PatternFill("solid", fgColor="FFC7CE")
         for r in self.rows:
-            ws.append([r.get(c) for c in cols])
+            ws.append(safe_row(r.get(c) for c in cols))
             for cell in ws[ws.max_row]:
                 if cell.value == "PASS":
                     cell.fill = green
