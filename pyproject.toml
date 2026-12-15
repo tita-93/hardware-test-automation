@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "labtestkits"
+version = "0.1.0"
+description = "Ready made hardware verification tests: temperature soak, sensor accuracy, line/load regulation, Cpk/Ppk and NTC protection, with a simulator and a GUI."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "tita-93" }]
+keywords = ["test automation", "hardware verification", "V&V", "cpk", "ppk", "thermal test", "climate chamber", "regulation", "ntc"]
+dependencies = []
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.5", "openpyxl>=3.0", "pillow>=9"]
+hardware = ["pylabbench @ git+https://github.com/tita-93/Lab-instruments-.git"]
+all = ["matplotlib>=3.5", "openpyxl>=3.0", "pillow>=9",
+       "pylabbench @ git+https://github.com/tita-93/Lab-instruments-.git"]
+dev = ["pytest>=7", "matplotlib>=3.5", "openpyxl>=3.0"]
+
+[project.scripts]
+labtestkits = "labtestkits.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
